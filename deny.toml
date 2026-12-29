@@ -34,6 +34,9 @@ ignore = [
     # paste 1.0.15 (unmaintained) is a proc-macro used by tor-basic-utils,
     # tor-cell, tor-error and other tor-* crates at compile time only.
     { id = "RUSTSEC-2024-0436", reason = "paste via tor-* crates, compile-time macro only" },
+    # humantime 2 (unmaintained, no vulnerability) formats durations in
+    # retry-error, tor-config and tor-checkable; no tor-* release drops it yet.
+    { id = "RUSTSEC-2026-0542", reason = "humantime via tor-* crates, no replacement released" },
 ]
 
 [bans]

@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-29
+
+All six crates move to 0.10.1 in lockstep. The public API is unchanged.
+
+### Changed
+
+- **lyrebird**: `resocks5-net` 0.6 (was 0.5.2), so an application that uses
+  `resocks5-net` 0.6 itself builds one copy of it.
+
+### Security
+
+- `Cargo.lock`: `curve25519-dalek` 5.1.1 (RUSTSEC-2026-0620), `url` 2.5.9
+  (RUSTSEC-2026-0592), `serde_json` 1.0.157 (RUSTSEC-2026-0649).
+
 ## [0.10.0] - 2026-11-11
 
 All six crates move to 0.10.0 in lockstep. obfs4 moves to the RustCrypto
