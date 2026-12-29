@@ -30,7 +30,7 @@ jobs:
       sha: ${{ steps.resolve.outputs.sha }}
       version: ${{ steps.resolve.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -62,31 +62,34 @@ jobs:
       RELEASE_SHA: ${{ needs.source.outputs.sha }}
     steps:
       # Workflow fixes may come from the dispatch ref; package sources may not.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           path: automation
           ref: ${{ github.sha }}
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           path: source
           ref: ${{ needs.source.outputs.sha }}
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@1.92
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
+          toolchain: "1.92"
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: stable
           components: rustfmt, clippy
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
         with:
           go-version: stable
           cache-dependency-path: source/tools/interop/go/go.sum
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: source
-      - uses: taiki-e/install-action@v2
+      - uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2.91.12
         with:
           tool: cargo-semver-checks
-      - uses: taiki-e/install-action@v2
+      - uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2.91.12
         with:
           tool: cargo-deny
       - name: Verify source and versions
@@ -115,60 +118,62 @@ jobs:
       RELEASE_VERSION: ${{ needs.source.outputs.version }}
       RELEASE_SHA: ${{ needs.source.outputs.sha }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           path: automation
           ref: ${{ github.sha }}
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           path: source
           ref: ${{ needs.source.outputs.sha }}
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: source
       - name: Reject mismatched partial releases before any upload
         run: python3 ../automation/.github/scripts/publish.py check-existing --version "$RELEASE_VERSION" --source-sha "$RELEASE_SHA"
       - name: Authenticate core
         id: auth-core
-        uses: rust-lang/crates-io-auth-action@v1
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
       - name: Publish core
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth-core.outputs.token }}
         run: python3 ../automation/.github/scripts/publish.py ptrs-gesher-core --version "$RELEASE_VERSION" --source-sha "$RELEASE_SHA"
       - name: Authenticate bridge-line
         id: auth-bridge-line
-        uses: rust-lang/crates-io-auth-action@v1
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
       - name: Publish bridge-line
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth-bridge-line.outputs.token }}
         run: python3 ../automation/.github/scripts/publish.py ptrs-gesher-bridge-line --version "$RELEASE_VERSION" --source-sha "$RELEASE_SHA"
       - name: Authenticate obfs4
         id: auth-obfs4
-        uses: rust-lang/crates-io-auth-action@v1
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
       - name: Publish obfs4
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth-obfs4.outputs.token }}
         run: python3 ../automation/.github/scripts/publish.py ptrs-gesher-obfs4 --version "$RELEASE_VERSION" --source-sha "$RELEASE_SHA"
       - name: Authenticate webtunnel
         id: auth-webtunnel
-        uses: rust-lang/crates-io-auth-action@v1
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
       - name: Publish webtunnel
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth-webtunnel.outputs.token }}
         run: python3 ../automation/.github/scripts/publish.py ptrs-gesher-webtunnel --version "$RELEASE_VERSION" --source-sha "$RELEASE_SHA"
       - name: Authenticate lyrebird
         id: auth-lyrebird
-        uses: rust-lang/crates-io-auth-action@v1
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
       - name: Publish lyrebird
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth-lyrebird.outputs.token }}
         run: python3 ../automation/.github/scripts/publish.py ptrs-gesher-lyrebird --version "$RELEASE_VERSION" --source-sha "$RELEASE_SHA"
       - name: Authenticate umbrella
         id: auth-umbrella
-        uses: rust-lang/crates-io-auth-action@v1
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
       - name: Publish umbrella
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth-umbrella.outputs.token }}
