@@ -54,7 +54,7 @@ On crates.io, open each crate's Settings → Trusted Publishing and add a
 Use the filename `release.yml`, not `.github/workflows/release.yml` or the
 display name `Release`. All six existing crates need their own publisher entry.
 The publish job has `id-token: write` and obtains a fresh temporary token before
-each crate with `rust-lang/crates-io-auth-action@v1`; the action revokes its
+each crate with `rust-lang/crates-io-auth-action`; the action revokes its
 tokens on job completion. No `secrets.CARGO_REGISTRY_TOKEN` is used. The env var
 with that name holds only the action's short-lived output for its publish step.
 After migration, an old long-lived token may be revoked if no other workflow
