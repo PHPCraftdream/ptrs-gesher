@@ -52,9 +52,9 @@ from 0.5.x or upstream. Dependency names can remain unchanged:
 
 ```toml
 [dependencies]
-ptrs    = { package = "ptrs-gesher-core",   version = "0.10.0" }
-obfs4   = { package = "ptrs-gesher-obfs4",  version = "0.10.0" }
-webtunnel = { package = "ptrs-gesher-webtunnel", version = "0.10.0" }
+ptrs    = { package = "ptrs-gesher-core",   version = "0.10.1" }
+obfs4   = { package = "ptrs-gesher-obfs4",  version = "0.10.1" }
+webtunnel = { package = "ptrs-gesher-webtunnel", version = "0.10.1" }
 ```
 
 ## Differences from upstream
@@ -90,7 +90,7 @@ v0.10.0 (2026-11-04), the Tor Project's Go implementation:
 
 - Workspace builds on stable Rust ≥ 1.92.
 - Unit, integration, property, and protocol tests run in CI.
-- All six crates are versioned in lockstep at 0.10.0.
+- All six crates are versioned in lockstep at 0.10.1.
 - Real Tor HTTPS smoke tests complement the offline protocol tests. They measure
   functional connectivity, not long-term availability under every network condition.
 
